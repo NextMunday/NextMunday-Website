@@ -1,3 +1,4 @@
+'use client';
 import * as React from 'react';
 import { styled, alpha } from '@mui/material/styles';
 import Box from '@mui/material/Box';
@@ -6,18 +7,15 @@ import Toolbar from '@mui/material/Toolbar';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import Container from '@mui/material/Container';
-import Divider from '@mui/material/Divider';
-import MenuItem from '@mui/material/MenuItem';
 import Drawer from '@mui/material/Drawer';
+import Stack from '@mui/material/Stack';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import NextLink from 'next/link';
 import ColorModeIconDropdown from '@/shared-theme/ColorModeIconDropdown';
 import Sitemark from './SitemarkIcon';
-import Stack from '@mui/material/Stack';
-import GitHubIcon from '@mui/icons-material/GitHub';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import TwitterIcon from '@mui/icons-material/X';
-
+import { discoveryHref, linkedInUrl, navItems, scorecardHref } from '@/content/site';
 
 const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   display: 'flex',
@@ -37,7 +35,6 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
 
 export default function AppAppBar() {
   const [open, setOpen] = React.useState(false);
-
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
   };
@@ -58,9 +55,18 @@ export default function AppAppBar() {
           <Box sx={{ flexGrow: 1, display: 'flex', alignItems: 'center', px: 0 }}>
             <Sitemark />
             <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
-              <Button variant="text" color="info" size="small" href="#features" >
-                Features
-              </Button>
+              {navItems.map((item) => (
+                <Button
+                  key={item.href}
+                  component={NextLink}
+                  href={item.href}
+                  variant="text"
+                  color="info"
+                  size="small"
+                >
+                  {item.label}
+                </Button>
+              ))}
             </Box>
           </Box>
           <Box
@@ -70,26 +76,25 @@ export default function AppAppBar() {
               alignItems: 'center',
             }}
           >
-            <Stack
-              direction="row"
-              spacing={1}
-              useFlexGap
-              sx={{ justifyContent: 'left', color: 'text.secondary' }}
+            <IconButton
+              color="inherit"
+              size="small"
+              href={linkedInUrl}
+              aria-label="LinkedIn"
+              sx={{ alignSelf: 'center', color: 'text.secondary' }}
             >
-              <IconButton
-                color="inherit"
-                size="small"
-                href="https://www.linkedin.com/company/nextmunday/"
-                aria-label="LinkedIn"
-                sx={{ alignSelf: 'center' }}
-              >
-                <LinkedInIcon />
-              </IconButton>
-            </Stack>
-            <ColorModeIconDropdown />
+              <LinkedInIcon />
+            </IconButton>
+            <Button variant="outlined" color="primary" size="small" href={discoveryHref}>
+              Discovery call
+            </Button>
+            <Button variant="contained" color="primary" size="small" href={scorecardHref}>
+              Request a Scorecard
+            </Button>
+            <ColorModeIconDropdown aria-label="Color mode" />
           </Box>
           <Box sx={{ display: { xs: 'flex', md: 'none' }, gap: 1 }}>
-            <ColorModeIconDropdown size="medium" />
+            <ColorModeIconDropdown size="medium" aria-label="Color mode" />
             <IconButton aria-label="Menu button" onClick={toggleDrawer(true)}>
               <MenuIcon />
             </IconButton>
@@ -97,41 +102,49 @@ export default function AppAppBar() {
               anchor="top"
               open={open}
               onClose={toggleDrawer(false)}
-              PaperProps={{
-                sx: {
-                  top: 'var(--template-frame-height, 0px)',
+              slotProps={{
+                paper: {
+                  sx: {
+                    top: 'var(--template-frame-height, 0px)',
+                  },
                 },
               }}
             >
               <Box sx={{ p: 2, backgroundColor: 'background.default' }}>
-                <Box
-                  sx={{
-                    display: 'flex',
-                    justifyContent: 'flex-end',
-                  }}
-                >
-                  <IconButton onClick={toggleDrawer(false)}>
+                <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <IconButton onClick={toggleDrawer(false)} aria-label="Close menu">
                     <CloseRoundedIcon />
                   </IconButton>
                 </Box>
-
-                <MenuItem>Features</MenuItem>
-                <MenuItem>Testimonials</MenuItem>
-                <MenuItem>Highlights</MenuItem>
-                <MenuItem>Pricing</MenuItem>
-                <MenuItem>FAQ</MenuItem>
-                <MenuItem>Blog</MenuItem>
-                <Divider sx={{ my: 3 }} />
-                <MenuItem>
-                  <Button color="primary" variant="contained" fullWidth>
-                    Sign up
+                <Stack spacing={1} sx={{ mt: 1 }}>
+                  {navItems.map((item) => (
+                    <Button
+                      key={item.href}
+                      component={NextLink}
+                      href={item.href}
+                      onClick={toggleDrawer(false)}
+                      color="info"
+                      sx={{ justifyContent: 'flex-start' }}
+                    >
+                      {item.label}
+                    </Button>
+                  ))}
+                  <Button
+                    component={NextLink}
+                    href="/#faq"
+                    onClick={toggleDrawer(false)}
+                    color="info"
+                    sx={{ justifyContent: 'flex-start' }}
+                  >
+                    FAQ
                   </Button>
-                </MenuItem>
-                <MenuItem>
-                  <Button color="primary" variant="outlined" fullWidth>
-                    Sign in
+                  <Button color="primary" variant="contained" fullWidth href={scorecardHref}>
+                    Request a Scorecard
                   </Button>
-                </MenuItem>
+                  <Button color="primary" variant="outlined" fullWidth href={discoveryHref}>
+                    Schedule a discovery call
+                  </Button>
+                </Stack>
               </Box>
             </Drawer>
           </Box>

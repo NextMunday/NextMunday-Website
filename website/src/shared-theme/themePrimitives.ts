@@ -19,6 +19,8 @@ declare module '@mui/material/styles/createPalette' {
     900: string;
   }
 
+  // Declaration merge so palette color tokens include the numbered scale.
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   interface PaletteColor extends ColorRange {}
 
   interface Palette {
@@ -394,7 +396,7 @@ export const shape = {
   borderRadius: 8,
 };
 
-// @ts-ignore
+// @ts-expect-error MUI's Shadows tuple is longer than this base plus the sliced remainder.
 const defaultShadows: Shadows = [
   'none',
   'var(--template-palette-baseShadow)',

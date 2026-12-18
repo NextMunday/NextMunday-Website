@@ -4,7 +4,6 @@ import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import TermsAndConditions from '@/markdown/TermsAndConditions.md';
-import { styled } from '@mui/material/styles';
 
 export default function Page() {
     return (

@@ -1,41 +1,19 @@
-'use client'
+'use client';
 import * as React from 'react';
-import dynamic from 'next/dynamic';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
 import Container from '@mui/material/Container';
-import InputLabel from '@mui/material/InputLabel';
-import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import visuallyHidden from '@mui/utils/visuallyHidden';
-import { styled } from '@mui/material/styles';
+import NextLink from 'next/link';
+import { discoveryHref, scorecardHref } from '@/content/site';
 
-const StyledBox = styled('div')(({ theme }) => ({
-  alignSelf: 'center',
-  width: '100%',
-  height: 400,
-  marginTop: theme.spacing(8),
-  borderRadius: (theme.vars || theme).shape.borderRadius,
-  outline: '6px solid',
-  outlineColor: 'hsla(220, 25%, 80%, 0.2)',
-  border: '1px solid',
-  borderColor: (theme.vars || theme).palette.grey[200],
-  boxShadow: '0 0 12px 8px hsla(220, 25%, 80%, 0.2)',
-  backgroundImage: `url(${process.env.TEMPLATE_IMAGE_URL || 'https://mui.com'}/static/screenshots/material-ui/getting-started/templates/dashboard.jpg)`,
-  backgroundSize: 'cover',
-  [theme.breakpoints.up('sm')]: {
-    marginTop: theme.spacing(10),
-    height: 700,
-  },
-  ...theme.applyStyles('dark', {
-    boxShadow: '0 0 24px 12px hsla(210, 100%, 25%, 0.2)',
-    backgroundImage: `url(${process.env.TEMPLATE_IMAGE_URL || 'https://mui.com'}/static/screenshots/material-ui/getting-started/templates/dashboard-dark.jpg)`,
-    outlineColor: 'hsla(220, 20%, 42%, 0.1)',
-    borderColor: (theme.vars || theme).palette.grey[700],
-  }),
-}));
+const facts = [
+  'SMEs of 15–250 people',
+  'Sovereign, hybrid, and open-source options',
+  'Insurance, questionnaire, and audit readiness',
+];
 
 export default function Hero() {
   return (
@@ -44,7 +22,6 @@ export default function Hero() {
       sx={(theme) => ({
         width: '100%',
         backgroundRepeat: 'no-repeat',
-
         backgroundImage:
           'radial-gradient(ellipse 80% 50% at 50% -20%, hsl(210, 100%, 90%), transparent)',
         ...theme.applyStyles('dark', {
@@ -65,18 +42,22 @@ export default function Hero() {
         <Stack
           spacing={2}
           useFlexGap
-          sx={{ alignItems: 'center', width: { xs: '100%', sm: '100%' } }}
+          sx={{ alignItems: 'center', width: { xs: '100%', sm: '100%' }, maxWidth: 820 }}
         >
+          <Typography
+            variant="overline"
+            sx={{ color: 'primary.main', letterSpacing: 1.2, fontWeight: 700 }}
+          >
+            Fractional CTO · Founded by Derek Munday
+          </Typography>
           <Typography
             variant="h1"
             sx={{
-              display: 'flex',
-              flexDirection: { xs: 'column', sm: 'row' },
-              alignItems: 'center',
-              fontSize: 'clamp(3rem, 10vw, 3.5rem)',
+              fontSize: 'clamp(2.4rem, 7vw, 3.5rem)',
+              textAlign: 'center',
             }}
           >
-            Your Skills,&nbsp;
+            IT leadership that leaves you{' '}
             <Typography
               component="span"
               variant="h1"
@@ -88,61 +69,55 @@ export default function Hero() {
                 }),
               })}
             >
-              Your Future
+              in control of your data
             </Typography>
           </Typography>
           <Typography
-            component="h2"
-            variant="h4"
-            gutterBottom
-            sx={{ color: 'text.primary' }}
+            variant="body1"
+            sx={{ color: 'text.secondary', textAlign: 'center', maxWidth: 680 }}
           >
-            Build the person you want to be.
+            NextMunday helps organizations of 15–250 people understand, define, and
+            secure their IT infrastructure. Architectures favor data ownership and
+            privacy — sovereign, hybrid, and open-source options over vendor lock-in.
           </Typography>
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
-            spacing={1}
+            spacing={1.5}
             useFlexGap
-            sx={{ pt: 2, width: { xs: '100%', sm: '350px' } }}
+            sx={{ pt: 2, width: { xs: '100%', sm: 'auto' } }}
           >
-            <InputLabel htmlFor="email-hero" sx={visuallyHidden}>
-              Email
-            </InputLabel>
-            <TextField
-              id="email-hero"
-              hiddenLabel
-              size="small"
-              variant="outlined"
-              aria-label="Enter your email address"
-              placeholder="Enter your email address"
-              fullWidth
-              slotProps={{
-                htmlInput: {
-                  autoComplete: 'off',
-                  'aria-label': 'Enter your email address',
-                },
-              }}
-            />
             <Button
               variant="contained"
               color="primary"
-              size="small"
-              sx={{ minWidth: 'fit-content' }}
+              size="large"
+              href={scorecardHref}
+              sx={{ whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.3 }}
             >
-              Stay updated
+              Request a Data Ownership Scorecard
+            </Button>
+            <Button
+              variant="outlined"
+              color="primary"
+              size="large"
+              href={discoveryHref}
+              sx={{ whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.3 }}
+            >
+              Schedule a discovery call
             </Button>
           </Stack>
-          <Typography
-            variant="caption"
-            color="text.secondary"
-            sx={{ textAlign: 'center' }}
+          <Button component={NextLink} href="/services" size="small" sx={{ mt: 1 }}>
+            See scope and timelines
+          </Button>
+          <Stack
+            direction="row"
+            spacing={1}
+            useFlexGap
+            sx={{ pt: 2, justifyContent: 'center', flexWrap: 'wrap' }}
           >
-            By clicking &quot;Stay updated&quot; you agree to our&nbsp;
-            <Link href="#" color="primary">
-              Terms & Conditions
-            </Link>
-            .
-          </Typography>
+            {facts.map((fact) => (
+              <Chip key={fact} label={fact} variant="outlined" size="small" />
+            ))}
+          </Stack>
         </Stack>
       </Container>
     </Box>
