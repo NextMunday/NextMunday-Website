@@ -1,17 +1,21 @@
+'use client';
 import * as React from 'react';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import IconButton from '@mui/material/IconButton';
-import InputLabel from '@mui/material/InputLabel';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import FacebookIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import TwitterIcon from '@mui/icons-material/X';
 import SitemarkIcon from './SitemarkIcon';
+import {
+  contactEmail,
+  discoveryHref,
+  linkedInJobsUrl,
+  linkedInUrl,
+  offerings,
+  scorecardHref,
+} from '@/content/site';
 
 function Copyright() {
   return (
@@ -41,94 +45,58 @@ export default function Footer() {
       <Box
         sx={{
           display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
+          flexDirection: { xs: 'column', md: 'row' },
           width: '100%',
           justifyContent: 'space-between',
+          gap: 4,
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 4,
-            minWidth: { xs: '100%', sm: '60%' },
-          }}
-        >
-          <Box sx={{ width: { xs: '100%', sm: '60%' } }}>
-            <SitemarkIcon />
-            <Typography variant="body2" gutterBottom sx={{ fontWeight: 600, mt: 2 }}>
-              Join the newsletter
-            </Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-              Subscribe for weekly updates. No spams ever!
-            </Typography>
-            <InputLabel htmlFor="email-newsletter">Email</InputLabel>
-            <Stack direction="row" spacing={1} useFlexGap>
-              <TextField
-                id="email-newsletter"
-                hiddenLabel
-                size="small"
-                variant="outlined"
-                fullWidth
-                aria-label="Enter your email address"
-                placeholder="Your email address"
-                slotProps={{
-                  htmlInput: {
-                    autoComplete: 'off',
-                    'aria-label': 'Enter your email address',
-                  },
-                }}
-                sx={{ width: '250px' }}
-              />
-              <Button
-                variant="contained"
-                color="primary"
-                size="small"
-                sx={{ flexShrink: 0 }}
-              >
-                Subscribe
-              </Button>
-            </Stack>
-          </Box>
-        </Box>
-        <Box
-          sx={{
-            display: { xs: 'none', sm: 'flex' },
-            flexDirection: 'column',
-            gap: 1,
-          }}
-        >
-          <Typography variant="body2" sx={{ fontWeight: 'medium' }}>
-            Product
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, maxWidth: 360 }}>
+          <SitemarkIcon />
+          <Typography variant="body2" sx={{ color: 'text.secondary', mt: 2 }}>
+            Fractional CTO and privacy-first IT consulting for SMEs. Founded by Derek
+            Munday.
           </Typography>
-          <Link color="text.secondary" variant="body2" href="/#features">
-            Features
+          <Link variant="body2" href={scorecardHref}>
+            Request a Data Ownership Scorecard
+          </Link>
+          <Link color="text.secondary" variant="body2" href={discoveryHref}>
+            Schedule a discovery call
           </Link>
         </Box>
-        <Box
-          sx={{
-            display: { xs: 'none', sm: 'flex' },
-            flexDirection: 'column',
-            gap: 1,
-          }}
-        >
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <Typography variant="body2" sx={{ fontWeight: 'medium' }}>
+            Services
+          </Typography>
+          {offerings.map((offering) => (
+            <Link
+              key={offering.id}
+              color="text.secondary"
+              variant="body2"
+              href={`/services#${offering.id}`}
+            >
+              {offering.title}
+            </Link>
+          ))}
+        </Box>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
           <Typography variant="body2" sx={{ fontWeight: 'medium' }}>
             Company
           </Typography>
-          <Link color="text.secondary" variant="body2" href="https://www.linkedin.com/company/nextmunday/">
-            About us
+          <Link color="text.secondary" variant="body2" href="/about">
+            About
           </Link>
-          <Link color="text.secondary" variant="body2" href="https://www.linkedin.com/company/nextmunday/jobs/">
+          <Link color="text.secondary" variant="body2" href="/#industries">
+            Industries
+          </Link>
+          <Link color="text.secondary" variant="body2" href={linkedInUrl}>
+            LinkedIn
+          </Link>
+          <Link color="text.secondary" variant="body2" href={linkedInJobsUrl}>
             Careers
           </Link>
         </Box>
-        <Box
-          sx={{
-            display: { xs: 'none', sm: 'flex' },
-            flexDirection: 'column',
-            gap: 1,
-          }}
-        >
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
           <Typography variant="body2" sx={{ fontWeight: 'medium' }}>
             Legal
           </Typography>
@@ -138,8 +106,11 @@ export default function Footer() {
           <Link color="text.secondary" variant="body2" href="/privacy">
             Privacy
           </Link>
-          <Link color="text.secondary" variant="body2" href="mailto:hello@theraxpro.com">
-            Contact
+          <Link color="text.secondary" variant="body2" href="/cookie-policy">
+            Cookie policy
+          </Link>
+          <Link color="text.secondary" variant="body2" href={`mailto:${contactEmail}`}>
+            {contactEmail}
           </Link>
         </Box>
       </Box>
@@ -154,28 +125,22 @@ export default function Footer() {
         }}
       >
         <div>
-
-            <Link color="text.secondary" variant="body2" href="/privacy">
-              Privacy Policy
-            </Link>
-            <Typography sx={{ display: 'inline', mx: 0.5, opacity: 0.5 }}>
-              &nbsp;•&nbsp;
-            </Typography>
-            <Link color="text.secondary" variant="body2" href="/terms">
-              Terms of Service
-            </Link>
+          <Link color="text.secondary" variant="body2" href="/privacy">
+            Privacy Policy
+          </Link>
+          <Typography sx={{ display: 'inline', mx: 0.5, opacity: 0.5 }}>
+            &nbsp;•&nbsp;
+          </Typography>
+          <Link color="text.secondary" variant="body2" href="/terms">
+            Terms of Service
+          </Link>
           <Copyright />
         </div>
-        <Stack
-          direction="row"
-          spacing={1}
-          useFlexGap
-          sx={{ justifyContent: 'left', color: 'text.secondary' }}
-        >
+        <Stack direction="row" spacing={1} sx={{ color: 'text.secondary' }}>
           <IconButton
             color="inherit"
             size="small"
-            href="https://www.linkedin.com/company/nextmunday/"
+            href={linkedInUrl}
             aria-label="LinkedIn"
             sx={{ alignSelf: 'center' }}
           >
